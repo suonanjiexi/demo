@@ -45,7 +45,10 @@ public class HighPerformanceTraceTemplate {
             
             // 收集指标
             if (metricsCollector != null) {
-                metricsCollector.recordOperation(operationName, duration);
+                // 使用现有的方法记录指标
+                // 这里我们简单地记录跨度创建和成功完成
+                metricsCollector.recordSpanCreated();
+                metricsCollector.recordSpanSuccess(duration);
             }
         }
     }
@@ -78,7 +81,10 @@ public class HighPerformanceTraceTemplate {
             
             // 收集指标
             if (metricsCollector != null) {
-                metricsCollector.recordOperation(operationName, duration);
+                // 使用现有的方法记录指标
+                // 这里我们简单地记录跨度创建和成功完成
+                metricsCollector.recordSpanCreated();
+                metricsCollector.recordSpanSuccess(duration);
             }
         }
     }

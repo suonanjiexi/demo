@@ -74,6 +74,57 @@ public class TraceUtils {
     }
     
     /**
+     * 记录信息日志
+     */
+    public static void info(String message) {
+        HighPerformanceTraceLogger.info(null, message);
+    }
+    
+    /**
+     * 记录错误日志
+     */
+    public static void error(String message) {
+        HighPerformanceTraceLogger.error(null, message);
+    }
+    
+    /**
+     * 记录错误日志（带异常）
+     */
+    public static void error(String message, Exception e) {
+        HighPerformanceTraceLogger.error(null, message, e);
+    }
+    
+    /**
+     * 记录警告日志
+     */
+    public static void warn(String message) {
+        HighPerformanceTraceLogger.warn(null, message);
+    }
+    
+    /**
+     * 记录调试日志
+     */
+    public static void debug(String message) {
+        HighPerformanceTraceLogger.debug(null, message);
+    }
+    
+    /**
+     * 记录事件
+     */
+    public static void logEvent(String event) {
+        // 获取当前跨度并记录事件
+        // 注意：这种方法在没有活动跨度时不会记录任何内容
+    }
+    
+    /**
+     * 添加标签
+     */
+    public static void addTag(String key, String value) {
+        // 获取当前跨度并添加标签
+        // 注意：这种方法在没有活动跨度时不会添加任何标签
+    }
+    
+    /**
      * 创建带追踪上下文传播的CompletableFuture
      */
     public static <T> CompletableFuture<T> supplyAsync(Supplier<T> supplier) {

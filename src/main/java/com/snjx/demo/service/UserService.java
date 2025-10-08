@@ -1,5 +1,6 @@
 package com.snjx.demo.service;
 
+import com.snjx.demo.config.HighPerformanceTraceContext;
 import com.snjx.demo.config.Traceable;
 import com.snjx.demo.entity.User;
 import com.snjx.demo.dto.UserRequest;
@@ -7,7 +8,6 @@ import com.snjx.demo.exception.UserNotFoundException;
 import com.snjx.demo.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.MDC;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -21,8 +21,8 @@ public class UserService {
 
     @Traceable("create-user-service")
     public User createUser(UserRequest userRequest) {
-        String traceId = MDC.get("traceId");
-        String spanId = MDC.get("spanId");
+        String traceId = HighPerformanceTraceContext.getTraceId();
+        String spanId = HighPerformanceTraceContext.getSpanId();
         
         log.info("[{}] [{}] Creating user with username: {}", traceId, spanId, userRequest.getUsername());
         
@@ -41,8 +41,8 @@ public class UserService {
 
     @Traceable("get-user-by-id-service")
     public User getUserById(Long id) {
-        String traceId = MDC.get("traceId");
-        String spanId = MDC.get("spanId");
+        String traceId = HighPerformanceTraceContext.getTraceId();
+        String spanId = HighPerformanceTraceContext.getSpanId();
         
         log.info("[{}] [{}] Fetching user with id: {}", traceId, spanId, id);
         
@@ -58,8 +58,8 @@ public class UserService {
 
     @Traceable("get-all-users-service")
     public List<User> getAllUsers() {
-        String traceId = MDC.get("traceId");
-        String spanId = MDC.get("spanId");
+        String traceId = HighPerformanceTraceContext.getTraceId();
+        String spanId = HighPerformanceTraceContext.getSpanId();
         
         log.info("[{}] [{}] Fetching all users", traceId, spanId);
         List<User> users = userRepository.findAll();
@@ -70,8 +70,8 @@ public class UserService {
 
     @Traceable("update-user-service")
     public User updateUser(Long id, UserRequest userRequest) {
-        String traceId = MDC.get("traceId");
-        String spanId = MDC.get("spanId");
+        String traceId = HighPerformanceTraceContext.getTraceId();
+        String spanId = HighPerformanceTraceContext.getSpanId();
         
         log.info("[{}] [{}] Updating user with id: {}", traceId, spanId, id);
         
@@ -89,8 +89,8 @@ public class UserService {
 
     @Traceable("delete-user-service")
     public void deleteUser(Long id) {
-        String traceId = MDC.get("traceId");
-        String spanId = MDC.get("spanId");
+        String traceId = HighPerformanceTraceContext.getTraceId();
+        String spanId = HighPerformanceTraceContext.getSpanId();
         
         log.info("[{}] [{}] Deleting user with id: {}", traceId, spanId, id);
         

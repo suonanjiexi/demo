@@ -18,18 +18,18 @@ public class MDCConfig implements WebFilter {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
-        // 检查是否应该采样当前请求
-        if (!traceSampler.shouldSample()) {
-            // 如果不采样，直接继续处理请求
-            return chain.filter(exchange);
-        }
-        
         // 初始化高性能追踪上下文
         HighPerformanceTraceContext.initTraceContext();
         
         // 获取追踪信息
         String traceId = HighPerformanceTraceContext.getTraceId();
         String spanId = HighPerformanceTraceContext.getSpanId();
+        
+        // 检查是否应该采样当前请求
+        if (!traceSampler.shouldSample(traceId)) {
+            // 如果不采样，直接继续处理请求
+            return chain.filter(exchange);
+        }
         
         // 将追踪信息放入MDC以便日志输出
         MDC.put("traceId", traceId);

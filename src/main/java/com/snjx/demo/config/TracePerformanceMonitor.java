@@ -73,14 +73,14 @@ public class TracePerformanceMonitor {
      * 打印性能统计信息
      */
     public void printPerformanceStats() {
-        TraceUtils.info("=== Performance Statistics ===");
+        HighPerformanceTraceLogger.info(null, "=== Performance Statistics ===");
         operationCount.forEach((operationName, count) -> {
             long totalCount = count.get();
             double avgDuration = getAverageDuration(operationName);
             long maxDur = getMaxDuration(operationName);
             long minDur = getMinDuration(operationName);
             
-            TraceUtils.info(String.format(
+            HighPerformanceTraceLogger.info(null, String.format(
                 "Operation: %s | Count: %d | Avg: %.2f ms | Max: %d ms | Min: %d ms",
                 operationName, totalCount, avgDuration, maxDur, minDur));
         });

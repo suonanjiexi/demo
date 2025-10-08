@@ -18,14 +18,22 @@ public class TraceWebFilter implements WebFilter {
     
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
+        // 初始化追踪上下文
+        HighPerformanceTraceContext.initTraceContext();
+        
+        // 获取追踪ID
+        String traceId = HighPerformanceTraceContext.getTraceId();
+        
         // 检查是否应该采样当前请求
-        if (!traceSampler.shouldSample()) {
+        if (!traceSampler.shouldSample(traceId)) {
             // 如果不采样，直接继续处理请求
             return chain.filter(exchange);
         }
         
         // 创建追踪范围
-        TraceScope traceScope = TraceManager.createScope("http-request");
+        SpanBuilder builder = SpanBuilder.create("http-request");
+        LightweightSpan span = builder.build();
+        TraceScope traceScope = new TraceScope(span);
         
         try {
             // 添加HTTP请求相关信息到追踪范围
@@ -52,7 +60,7 @@ public class TraceWebFilter implements WebFilter {
             // 关闭追踪范围
             traceScope.close();
             // 清理追踪上下文
-            TraceManager.clearTraceContext();
+            HighPerformanceTraceContext.clearTraceContext();
         }
     }
     

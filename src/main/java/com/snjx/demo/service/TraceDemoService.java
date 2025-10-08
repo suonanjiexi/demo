@@ -1,7 +1,9 @@
 package com.snjx.demo.service;
 
-import com.snjx.demo.config.Span;
-import com.snjx.demo.config.TraceContext;
+import com.snjx.demo.config.HighPerformanceTraceContext;
+import com.snjx.demo.config.LightweightSpan;
+import com.snjx.demo.config.SpanBuilder;
+import com.snjx.demo.config.TraceScope;
 import com.snjx.demo.config.TraceTemplate;
 import com.snjx.demo.config.TraceUtils;
 import com.snjx.demo.config.Traceable;
@@ -32,8 +34,10 @@ public class TraceDemoService {
         });
         
         // 创建一个子跨度来执行额外的操作
-        try (Span childSpan = TraceContext.createSpan("additional-processing")) {
-            childSpan.logEvent("Starting additional processing");
+        SpanBuilder builder = SpanBuilder.create("additional-processing");
+        LightweightSpan span = builder.build();
+        try (TraceScope childScope = new TraceScope(span)) {
+            childScope.logEvent("Starting additional processing");
             
             // 模拟额外处理
             try {
@@ -42,7 +46,7 @@ public class TraceDemoService {
                 Thread.currentThread().interrupt();
             }
             
-            childSpan.logEvent("Additional processing completed");
+            childScope.logEvent("Additional processing completed");
             result += " (with additional processing)";
         }
         
@@ -52,18 +56,18 @@ public class TraceDemoService {
     
     public void performAsyncOperation(Runnable task) {
         // 在异步操作中保持追踪上下文
-        String traceId = TraceContext.getTraceId();
-        String spanId = TraceContext.getSpanId();
+        String traceId = HighPerformanceTraceContext.getTraceId();
+        String spanId = HighPerformanceTraceContext.getSpanId();
         
         new Thread(() -> {
             // 在新线程中恢复追踪上下文
-            TraceContext.initTraceContext();
+            HighPerformanceTraceContext.initTraceContext();
             try {
                 TraceUtils.info("Starting async operation");
                 task.run();
                 TraceUtils.info("Async operation completed");
             } finally {
-                TraceContext.clearTraceContext();
+                HighPerformanceTraceContext.clearTraceContext();
             }
         }).start();
     }

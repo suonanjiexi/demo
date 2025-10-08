@@ -18,17 +18,22 @@ public class TraceWebFluxHandler implements WebFilter {
     
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
+        // 初始化追踪上下文
+        HighPerformanceTraceContext.initTraceContext();
+        
+        // 获取追踪ID
+        String traceId = HighPerformanceTraceContext.getTraceId();
+        
         // 检查是否应该采样当前请求
-        if (!traceSampler.shouldSample()) {
+        if (!traceSampler.shouldSample(traceId)) {
             // 如果不采样，直接继续处理请求
             return chain.filter(exchange);
         }
         
-        // 初始化追踪上下文
-        TraceManager.initTraceContext();
-        
         // 创建追踪范围
-        TraceScope traceScope = TraceManager.createScope("webflux-request");
+        SpanBuilder builder = SpanBuilder.create("webflux-request");
+        LightweightSpan span = builder.build();
+        TraceScope traceScope = new TraceScope(span);
         
         // 将追踪范围存储到请求属性中，以便在后续处理中使用
         exchange.getAttributes().put("traceScope", traceScope);
@@ -57,7 +62,7 @@ public class TraceWebFluxHandler implements WebFilter {
                     // 关闭追踪范围
                     traceScope.close();
                     // 清理追踪上下文
-                    TraceManager.clearTraceContext();
+                    HighPerformanceTraceContext.clearTraceContext();
                 });
     }
     

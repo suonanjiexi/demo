@@ -32,7 +32,8 @@ public class EnhancedTraceDemoService {
      * 演示模板驱动的追踪
      */
     public String templateDrivenTrace(String input) {
-        return TraceManager.execute("template-driven-trace", () -> {
+        TraceTemplate template = new TraceTemplate();
+        return template.execute("template-driven-trace", () -> {
             TraceUtils.logEvent("Processing input: " + input);
             TraceUtils.addTag("input", input);
             
@@ -51,9 +52,9 @@ public class EnhancedTraceDemoService {
      * 演示构建器驱动的追踪
      */
     public String builderDrivenTrace(String input) {
-        LightweightSpan span = TraceManager.spanBuilder("builder-driven-trace")
-                .withTag("input", input)
-                .build();
+        SpanBuilder builder = SpanBuilder.create("builder-driven-trace")
+                .withTag("input", input);
+        LightweightSpan span = builder.build();
         
         try (TraceScope scope = new TraceScope(span)) {
             scope.logEvent("Processing input: " + input);
@@ -74,7 +75,9 @@ public class EnhancedTraceDemoService {
      * 演示范围驱动的追踪
      */
     public String scopeDrivenTrace(String input) {
-        try (TraceScope scope = TraceManager.createScope("scope-driven-trace")) {
+        SpanBuilder builder = SpanBuilder.create("scope-driven-trace");
+        LightweightSpan span = builder.build();
+        try (TraceScope scope = new TraceScope(span)) {
             scope.withTag("input", input);
             scope.logEvent("Processing input: " + input);
             
