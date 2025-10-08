@@ -1,5 +1,6 @@
 package com.snjx.demo.repository;
 
+import com.snjx.demo.config.Traceable;
 import com.snjx.demo.entity.User;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
@@ -18,6 +19,7 @@ public class UserRepository {
     private final ConcurrentHashMap<Long, User> userStorage = new ConcurrentHashMap<>();
     private final AtomicLong idGenerator = new AtomicLong(1);
 
+    @Traceable("save-user-repository")
     public User save(User user) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -35,6 +37,7 @@ public class UserRepository {
         return user;
     }
 
+    @Traceable("find-user-by-id-repository")
     public Optional<User> findById(Long id) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -51,6 +54,7 @@ public class UserRepository {
         return Optional.ofNullable(user);
     }
 
+    @Traceable("find-all-users-repository")
     public List<User> findAll() {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -62,6 +66,7 @@ public class UserRepository {
         return users;
     }
 
+    @Traceable("delete-user-by-id-repository")
     public void deleteById(Long id) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -76,6 +81,7 @@ public class UserRepository {
         }
     }
 
+    @Traceable("exists-user-by-id-repository")
     public boolean existsById(Long id) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");

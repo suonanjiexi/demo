@@ -1,5 +1,6 @@
 package com.snjx.demo.service;
 
+import com.snjx.demo.config.Traceable;
 import com.snjx.demo.entity.User;
 import com.snjx.demo.dto.UserRequest;
 import com.snjx.demo.exception.UserNotFoundException;
@@ -18,6 +19,7 @@ import java.util.List;
 public class UserService {
     private final UserRepository userRepository;
 
+    @Traceable("create-user-service")
     public User createUser(UserRequest userRequest) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -37,6 +39,7 @@ public class UserService {
         return savedUser;
     }
 
+    @Traceable("get-user-by-id-service")
     public User getUserById(Long id) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -53,6 +56,7 @@ public class UserService {
         return user;
     }
 
+    @Traceable("get-all-users-service")
     public List<User> getAllUsers() {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -64,6 +68,7 @@ public class UserService {
         return users;
     }
 
+    @Traceable("update-user-service")
     public User updateUser(Long id, UserRequest userRequest) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -82,6 +87,7 @@ public class UserService {
         return updatedUser;
     }
 
+    @Traceable("delete-user-service")
     public void deleteUser(Long id) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");

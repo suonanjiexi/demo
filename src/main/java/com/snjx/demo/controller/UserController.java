@@ -1,5 +1,6 @@
 package com.snjx.demo.controller;
 
+import com.snjx.demo.config.Traceable;
 import com.snjx.demo.dto.ApiResponse;
 import com.snjx.demo.dto.UserRequest;
 import com.snjx.demo.entity.User;
@@ -21,6 +22,7 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
+    @Traceable("create-user")
     public ApiResponse<User> createUser(@Valid @RequestBody UserRequest userRequest) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -33,6 +35,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
+    @Traceable("get-user-by-id")
     public ApiResponse<User> getUserById(@PathVariable Long id) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -45,6 +48,7 @@ public class UserController {
     }
 
     @GetMapping
+    @Traceable("get-all-users")
     public ApiResponse<List<User>> getAllUsers() {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -57,6 +61,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
+    @Traceable("update-user")
     public ApiResponse<User> updateUser(@PathVariable Long id, @Valid @RequestBody UserRequest userRequest) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
@@ -70,6 +75,7 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Traceable("delete-user")
     public ApiResponse<Void> deleteUser(@PathVariable Long id) {
         String traceId = MDC.get("traceId");
         String spanId = MDC.get("spanId");
